@@ -1,0 +1,192 @@
+/* Local visual privacy. Gmail DOM selectors are best-effort. */
+.bhive-gg-blur {
+  filter: blur(var(--bhive-gg-blur-intensity, 7px)) !important;
+  transition: none !important;
+}
+.bhive-gg-reveal-on-hover .bhive-gg-blur:hover {
+  filter: none !important;
+  transition: filter 320ms ease !important;
+}
+.bhive-gg-matrix-host.bhive-gg-blur {
+  filter: none !important;
+  position: relative !important;
+}
+.bhive-gg-matrix-canvas {
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 1;
+  max-width: none !important;
+  max-height: none !important;
+}
+.bhive-gg-matrix-canvas[hidden] {
+  display: none !important;
+}
+.bhive-gg-matrix-mask,
+.bhive-gg-matrix-mask *:not(.bhive-gg-matrix-canvas) {
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  text-decoration-color: transparent !important;
+}
+.bhive-gg-matrix-mask :is(img, svg, video, canvas:not(.bhive-gg-matrix-canvas), object, embed) {
+  visibility: hidden !important;
+}
+html[data-bhive-theme='matrix'] {
+  color-scheme: dark;
+}
+html[data-bhive-theme='matrix']
+  :is(
+    body,
+    [role='main'],
+    [role='navigation'],
+    [role='banner'],
+    [role='dialog'],
+    .AO,
+    .aeF,
+    .a3s,
+    .zA,
+    .nH,
+    .aKh,
+    .aKz,
+    .Am,
+    .AD,
+    .aYF,
+    .aQH,
+    .G-atb,
+    .gb_We
+  ) {
+  background-color: #000 !important;
+  color: #39ff78 !important;
+  border-color: #205e35 !important;
+}
+html[data-bhive-theme='matrix']
+  :is([role='main'], [role='navigation'], [role='banner'], [role='dialog'])
+  :is(span, a, button, h2, h3, input, textarea, [contenteditable='true'], td, div.a3s) {
+  color: #39ff78 !important;
+  caret-color: #39ff78 !important;
+}
+html[data-bhive-theme='matrix'] :is([role='main'] tr.zA, [role='navigation'] a):hover {
+  background-color: #092312 !important;
+}
+html[data-bhive-theme='dark'] :is([role='main'], [role='navigation'], [role='dialog'], .zA, .a3s) {
+  background-color: #17212b !important;
+  color: #f1f5f9 !important;
+  color-scheme: dark;
+}
+html[data-bhive-theme='amoled']
+  :is([role='main'], [role='navigation'], [role='dialog'], .zA, .a3s) {
+  background-color: #000 !important;
+  color: #eee !important;
+  color-scheme: dark;
+}
+html[data-bhive-theme='light'] :is([role='main'], [role='navigation'], [role='dialog'], .zA, .a3s) {
+  background-color: #f0f5f2 !important;
+  color: #17212b !important;
+  color-scheme: light;
+}
+html.bhive-wallpaper [role='main'] {
+  background-image: var(--bhive-wallpaper) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+html[style*='--bhive-font'] :is(.a3s, [contenteditable='true'][role='textbox']) {
+  font-size: var(--bhive-font) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhive-gg-blur,
+  .bhive-gg-reveal-on-hover .bhive-gg-blur:hover {
+    transition: none !important;
+  }
+}
+
+/* Screenshot mode is opaque, not a security guarantee. Unrecognized Gmail nodes can remain visible. */
+html.bhive-gg-screenshot .bhive-gg-blur {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+html.bhive-gg-focus :is([role='navigation'], .brC, .bAw) {
+  opacity: 0.23;
+  transition: opacity 0.15s ease;
+}
+html.bhive-gg-focus :is([role='navigation'], .brC, .bAw):is(:hover, :focus-within) {
+  opacity: 1;
+}
+.bhive-gg-highlight {
+  outline: 1px solid #39ff78 !important;
+  outline-offset: -1px;
+}
+html[data-bhive-theme='matrix']
+  :is(
+    [role='main'] tr.zA,
+    [role='main'] tr.zA td,
+    .aeF,
+    .nH,
+    .aKh,
+    .aKz,
+    .a3s,
+    .AD,
+    .Am,
+    .aYF,
+    .G-atb
+  ) {
+  background-color: #000 !important;
+  color: #39ff78 !important;
+}
+html[data-bhive-theme='matrix'] :is(.yW, .bog, .y2, .gD, .go, .hP) {
+  color: #39ff78 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.bhive-gg-focus :is([role='navigation'], .brC, .bAw) {
+    transition: none;
+  }
+}
+
+/* Inbox hover reveals the entire selected email row, not only a tiny text fragment. */
+.bhive-gg-reveal-on-hover tr.zA:hover .bhive-gg-blur:not(.bhive-gg-matrix-host) {
+  filter: none !important;
+  transition: filter 260ms ease !important;
+}
+/* Preserve Gmail's original rendered text after the animation. Wrap truncated inbox text only after decoding. */
+.bhive-gg-reveal-on-hover
+  tr.zA:hover
+  :is(.bog, .y2, .yW [email], .yW .zF, .yW .yP):is(
+    .bhive-gg-matrix-revealed,
+    .bhive-gg-blur:not(.bhive-gg-matrix-host)
+  ) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+.bhive-gg-reveal-on-hover
+  tr.zA:hover
+  :is(.y6, .xT, .yW, .a4W):has(
+    .bhive-gg-matrix-revealed,
+    .bhive-gg-blur:not(.bhive-gg-matrix-host)
+  ) {
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+.bhive-gg-matrix-canvas {
+  display: block !important;
+  contain: strict !important;
+}
+.bhive-gg-matrix-canvas[hidden] {
+  display: none !important;
+}
+
+.bhive-gg-matrix-mask,
+.bhive-gg-matrix-mask *:not(.bhive-gg-matrix-canvas) {
+  background-image: none !important;
+}
+.bhive-gg-reveal-on-hover
+  tr.zA:hover
+  :is(td, .xS):has(.bhive-gg-matrix-revealed, .bhive-gg-blur:not(.bhive-gg-matrix-host)) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+}
