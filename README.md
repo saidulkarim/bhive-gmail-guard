@@ -1,248 +1,273 @@
+<div align="center">
+
 # bHiVE Gmail Guard
+
+### MATRIX MAIL
 
 **Your Inbox. Your Privacy. Your Control.**
 
+A Matrix-inspired privacy and productivity extension for Gmail.
+
+[![Download ZIP](https://img.shields.io/badge/Download-Matrix%20Mail-176B87?style=for-the-badge&logo=github&logoColor=white&labelColor=24292f)](../../releases/download/v0.0.1/bHiVE-Gmail-Guard-v0.0.1.zip)
+[![Pre-release](https://img.shields.io/badge/v0.0.1-Pre--release-64748b?style=for-the-badge&labelColor=24292f)](../../releases/tag/v0.0.1)
+![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-475569?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=24292f)
+
+[Installation](#installation) · [User guide](#user-guide) · [Shortcuts](#keyboard-shortcuts) · [Development](#development) · [Privacy](#privacy-and-security)
+
 `SYSTEM ONLINE // MATRIX MAIL`
 
-![Version](https://img.shields.io/badge/VERSION-0.0.1-39FF78?style=for-the-badge&labelColor=000000)
-![Matrix](https://img.shields.io/badge/MATRIX-MAIL-39FF78?style=for-the-badge&labelColor=000000)
-![Chrome](https://img.shields.io/badge/CHROME-MANIFEST_V3-39FF78?style=for-the-badge&labelColor=000000)
+</div>
 
-bHiVE Gmail Guard is an independent Chrome extension designed to make Gmail more visually private and customizable. Inspired by the bHiVE WhatsApp Guard product family, it brings a black and neon-green Matrix experience, interactive text decoding, a local PIN screen lock, and productivity tools to Gmail.
+---
 
-> **Development preview — v0.0.1.** The extension uses Gmail page structure rather than a Gmail API. Features are best-effort and may need selector adjustments after Gmail interface updates. Visual concealment is not encryption, account authentication, or guaranteed redaction.
+## Overview
 
-## Matrix Mail experience
+**bHiVE Gmail Guard** brings an interactive Matrix experience to Gmail, combining visual privacy, progressive text decoding, a local PIN screen lock and everyday productivity tools in one browser extension.
 
-- Matrix-styled control dashboard with animated digital rain and sticky navigation.
-- Expandable dashboard, or a compact Chrome toolbar popup.
-- Matrix, AMOLED, Dark, Light and Default Gmail surface themes.
-- Progressive Matrix Decode on supported subjects, snippets and plain email bodies; text becomes concealed again when the pointer leaves.
-- Full-viewport digital rain around the PIN form. The PIN box stays black and readable.
-- Custom coded words in the rain, local wallpaper and adjustable email font size.
-- Reduced-motion preference respected by the animations.
+Whether working in an office, sharing a screen or simply personalizing your inbox, you can choose what is visible and how it is revealed.
 
-Matrix Decode preserves the original displayed email text. It is a visual overlay; complex formatted emails, attachments and large or unsupported text blocks use the ordinary blur instead. It does not encrypt messages or change email content.
+> **Early preview — version 0.0.1.** Designed for desktop Google Chrome. Visual privacy features are best-effort and depend on Gmail's changing interface. This is not an email encryption or account security product.
 
-## Quick start — developer installation
+## The Matrix experience
 
-### Requirements
+| Feature | Experience |
+| :--- | :--- |
+| **Matrix Decode** | Scrambled characters progressively reveal readable text on hover. |
+| **Synchronized inbox reveal** | Supported sender names, subjects and previews decode together when hovering over an email row. |
+| **Full email reveal** | Hover over the supported reading area to decode the email body as a group. |
+| **Label privacy** | Conceal custom Gmail labels and decode them individually on hover. |
+| **Digital Rain** | Animated falling characters in the dashboard and across the lock screen. |
+| **Matrix theme** | Black surfaces and signature Matrix accents, including supported empty inbox tabs. |
+| **Control dashboard** | Wide 560px popup and an expandable full-tab dashboard. |
 
-- Windows, macOS or Linux with Node.js 20.19+ or 22.12+ (a recent LTS release is recommended).
-- npm, Google Chrome 120 or later, and optionally VS Code/Git.
-- No server, database, Google API key or OAuth configuration.
+A simplified illustration of the text reveal:
 
-This ZIP contains the full project source and configuration, not a compiled Chrome extension. If you already initialized a Vite starter, back it up and extract the package into the project root, replacing the starter files. A clean folder is preferable; preserve your `.git` directory and any personal work if applicable.
-
-The dependency ranges are supplied in `package.json`. The package does not include a generated `package-lock.json`; run `npm install` to resolve dependencies and create the lockfile. Commit that lockfile to GitHub, and use `npm ci` for reproducible installations thereafter. If you previously created a Vite starter using different dependency versions, `npm install` will reconcile its dependencies with this project's package manifest.
-
-```powershell
-cd "D:\Working\bSoft\Extensions\bhive-gmail-guard"
-npm install
-npm run format
-npm test
-npm run lint
-npm run build
+```text
+CONCEALED   //  ア7カ01ネ9シ0101タ8ク
+DECODING    //  Project Reポ7ネ01シ8ク
+REVEALED    //  Project Review Meeting
 ```
 
-If PowerShell blocks `npm.ps1`, use `npm.cmd` instead (for example, `npm.cmd install` and `npm.cmd run build`), without changing your organization's security policy.
+Move the pointer away to conceal the text again. The original email is not rewritten. Long or unsupported content may fall back to ordinary blur, and text not loaded by Gmail cannot be recovered by the extension.
 
-### Load the extension in Chrome
+## Installation
 
-1. Open `chrome://extensions/`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this project's **dist** folder.
-4. Pin **bHiVE Gmail Guard** to the Chrome toolbar.
-5. Open or refresh `https://mail.google.com/`.
-6. Open the extension popup and customize the privacy settings.
+### Install the pre-release ZIP (recommended for users)
 
-After changing source code, run `npm run build`, reload the extension on the Extensions page, and refresh Gmail. `npm run dev` previews the dashboard only; it does not inject privacy controls into Gmail.
+[**Download bHiVE Gmail Guard v0.0.1**](../../releases/download/v0.0.1/bHiVE-Gmail-Guard-v0.0.1.zip) or visit the [release page](../../releases/tag/v0.0.1).
+
+1. Download `bHiVE-Gmail-Guard-v0.0.1.zip` from the release **Assets** section.
+2. Extract the ZIP to a permanent folder on your computer.
+3. Open Google Chrome and enter `chrome://extensions/` in the address bar.
+4. Enable **Developer mode** in the upper-right corner.
+5. Click **Load unpacked**.
+6. Select the extracted folder containing `manifest.json`.
+7. Open the Extensions menu and pin **bHiVE Gmail Guard**.
+8. Open or refresh [Gmail](https://mail.google.com/).
+
+> Download the named extension ZIP, **not** GitHub's automatically generated Source code ZIP. No Node.js, npm, server or API key is required for the compiled extension. Keep the extracted folder after installation.
+
+### Update an existing installation
+
+Download the replacement release asset, extract it over the existing extension files, open `chrome://extensions/`, click **Reload** on Gmail Guard and refresh Gmail. GitHub-distributed unpacked extensions do not update automatically.
 
 ## User guide
 
-### 1. Privacy panel
+Open the toolbar popup to access **Privacy**, **Lock**, **Theme**, **Tools** and **Backup**. Use **Expand dashboard** for a larger workspace.
 
-The master switch controls privacy masks and sender highlights. Theme and screen-lock controls are independent. Privacy options start off until selected. Matrix is the initial Gmail surface theme; change to Default if you prefer the native Gmail appearance.
+### 1. Privacy — choose what to conceal
 
-| Control | Purpose |
-| --- | --- |
-| Blur sender names | Conceal recognized names in inbox rows and opened messages. |
-| Blur email addresses | Conceal recognized displayed sender and recipient addresses. |
-| Blur avatars | Conceal recognized sender profile images. |
-| Blur email subjects | Conceal subjects in inbox and opened email. |
-| Blur inbox previews | Conceal message snippets. |
-| Blur email body | Conceal recognized open-email bodies, including media via ordinary blur. |
-| Blur attachments and media | Conceal recognized attachment cards and embedded images. |
-| Blur compose area | Conceal recognized draft body and subject while typing. |
-| Blur recipient details | Conceal recognized To, Cc and Bcc fields/details. |
-| Focus mode | Dim recognized navigation and side panels until hovered or focused. |
-| Screenshot mode | Opaquely conceal recognized private regions and disable hover reveal temporarily. Turn it off to restore your prior privacy choices. |
-| Matrix Decode | Scramble eligible concealed text, then decode progressively on hover. |
-| Reveal on hover | Temporarily reveal the item under the pointer. Turn off for stronger visual concealment. |
-| Blur intensity | Set a blur radius from 2 to 20 pixels. Blur is not irreversible redaction. |
+Enable the master privacy switch, then select the information you want to hide.
 
-Do not rely on the extension to sanitize screenshots. Inspect the entire capture yourself: Gmail UI changes, tooltips, notifications, account menus and unrecognized DOM elements can expose information. Do not share an image that still contains confidential information.
+| Control | What it conceals |
+| :--- | :--- |
+| Sender names and addresses | Recognized sender identities and displayed addresses |
+| Avatars | Sender profile images |
+| Subjects and previews | Email titles and inbox snippets |
+| Email body | Supported opened email content |
+| Attachments and media | Recognized attachment cards and images |
+| Compose area | Recognized draft fields and message content |
+| Recipient details | Recognized To, Cc and Bcc information |
+| Gmail labels | Custom sidebar label names; standard navigation stays readable |
 
-### 2. Privacy profiles and Panic mode
+Turn on **Matrix Decode** and **Reveal on hover** to reveal supported concealed text through the decoding animation. Adjust **Blur intensity** to your preference. For more concealment, turn off hover reveal.
 
-- **Home:** defaults with individual concealment options off.
-- **Office:** conceals sender names, addresses, subjects, inbox previews and composing fields.
-- **Public:** enables all individual privacy masks, stronger blur and no hover reveal.
-- **Save custom / Load custom:** save or restore one preferred privacy configuration. Transient Screenshot mode is not saved in the custom profile.
-- **Panic:** press `Alt + Shift + P` while Gmail is active, or use the Panic button. With a PIN configured, this activates the local lock. Without a PIN, this enables Screenshot mode; turn Screenshot mode off to return to your prior settings.
+**Privacy profiles:** Home, Office and Public offer preset configurations. Save or load a Custom profile for your own preferences.
 
-### 3. Screen lock
+**Focus mode** dims supported navigation and side panels without adding a separate text background. **Screenshot mode** opaquely conceals recognized private regions and disables hover reveal. Always inspect screenshots before sharing them; not every sensitive element can be detected.
 
-Open **Lock**, enter exactly four numeric digits, and choose **Set PIN**. Leading zeros are supported. The PIN entry uses a visually masked text field, numeric input mode and disabled autocomplete rather than a native password field. This reduces password-manager popups but cannot guarantee suppression by every browser or password manager.
+### 2. Lock — protect your visible inbox
 
-- Click **Lock now** or press `Alt + Shift + L` on Gmail.
-- The full-page black overlay displays animated Matrix rain behind a separate PIN card.
-- Enter the correct PIN to unlock. Incorrect PINs produce a validation message; there is a short delay before another attempt.
-- The same lock state applies across loaded Gmail tabs in the same Chrome profile.
-- Enable inactivity locking at 1, 5, 10, 15 or 30 minutes. This preview checks inactivity while a Gmail tab is visible and resets the timer when returning to a hidden tab; it is not an operating-system lock or a background computer-idle monitor.
-- To change or remove the PIN, provide the current PIN in the Lock panel.
+1. Open the **Lock** tab.
+2. Set a four-digit PIN. Leading zeros are supported.
+3. Enable **Double-L Quick Lock** if desired.
+4. Click **Lock now**, or press `L` twice quickly outside a typing field.
+5. Enter the correct PIN and press **Enter** or click **Unlock**.
 
-The PIN is stored as a salted PBKDF2-SHA-256 hash (210,000 iterations), not as plain text. A four-digit PIN has low entropy, and the overlay can be bypassed by disabling the extension or using another browser/profile. Use your device lock and Google account protections for real access control.
+The lock displays full-screen Matrix Digital Rain behind a masked PIN entry card. Configure an inactivity timer if you want automatic locking while Gmail is visible. The local lock state is shared across loaded Gmail tabs in the same Chrome profile.
 
-### 4. Theme panel
+To change or remove a PIN, use the current PIN in the Lock panel. Password-manager suggestions are suppressed where possible, but individual password managers may override those settings.
 
-Choose the Matrix theme for black Gmail surfaces and neon-green accents. The other theme presets are Dark, Light, AMOLED and Default. All surface overrides are best-effort, not complete replacements for Gmail's built-in theme system. If an HTML email or native Gmail dialog becomes difficult to read, select Default.
+### 3. Theme — personalize Gmail
 
-- Adjust supported email font sizes between 12 and 22 pixels.
-- Choose a local PNG, JPEG or WebP wallpaper (up to approximately 1.4 MB), or remove it.
-- Add up to 20 custom rain words consisting of 1–24 letters A–Z or digits; words take effect the next time the lock opens. An empty list uses product-themed words such as BHIVE, MATRIX and MAIL.
-- The **Digital rain ON/OFF** button pauses the decorative dashboard rain for the current popup session.
+| Theme | Appearance |
+| :--- | :--- |
+| Matrix | Signature black cyber interface |
+| AMOLED | Deep black surfaces |
+| Dark | Dark interface |
+| Light | Light interface |
+| Default | Original Gmail appearance |
 
-### 5. Tools panel
+Adjust supported email font sizes, choose a local wallpaper, customize rain words and toggle decorative dashboard rain. Select **Default** if a native Gmail dialog or HTML email is difficult to read under another theme.
 
-**Email templates and quick replies:** write a reusable response, save it, then copy it or insert it into a draft. To insert, open Gmail Compose or Reply, place your cursor in its message body, open the toolbar popup, and click **Insert into draft**. The extension inserts plain text only into a recognized, last-focused compose body on the active Gmail tab. It does not send emails. If Gmail changes its editor, use Copy and paste manually. The expanded dashboard can still copy templates, but insertion requires the popup on the Gmail tab.
+### 4. Tools — simplify everyday email tasks
 
-**Contact notes and labels:** enter your own contact reference and a note/label, then save, edit or delete it. These are local reference notes, not Gmail labels or synced contacts.
+| Tool | How to use it |
+| :--- | :--- |
+| Email templates / quick replies | Save reusable messages, copy them or insert plain text into a supported Gmail draft from the toolbar popup. |
+| Contact notes and labels | Save local notes and reference labels; these are not synced Gmail labels. |
+| Sender highlighting | Add an email address to highlight supported matching inbox rows. |
+| Reminders | Save reminder text and a future time for a local browser notification. |
 
-**Reminders:** enter reminder text and a future date/time. Chrome shows a generic reminder notification when due, if notification permissions and browser/OS conditions permit. Open the Tools panel to read the saved reminder. These are not Google Calendar events.
+To insert a template, open Compose or Reply, focus the message body, open the extension popup and choose **Insert into draft**. If insertion is unavailable, copy and paste manually. The extension does not send emails automatically.
 
-**Highlight senders:** add an exact email address. Matching recognized inbox rows receive a green outline. Remove an address to stop highlighting it. Highlighting is suppressed in Screenshot mode.
+### 5. Backup — keep your preferences
 
-### 6. Backup panel
+Use **Export** to save supported settings and tools to a JSON file. Use **Import** to restore them on another installation. Importing replaces the supported local settings. The PIN and lock state are excluded; configure your PIN again on a new machine.
 
-Export privacy settings, the custom profile, theme, templates, notes, reminders and other local configuration to JSON. Importing a backup replaces those settings. The PIN hash, PIN and lock state are excluded. Backups may contain private notes, contact references and templates in plain text: store them securely.
-
-The Tools and lock controls include partial English/Bangla support; the primary dashboard is currently English.
+Backups may contain private notes, templates and contact references in plain text. Store them securely.
 
 ## Keyboard shortcuts
 
 | Shortcut | Action |
-| --- | --- |
-| Alt + Shift + L | Activate the local Gmail lock if a PIN is configured. |
-| Alt + Shift + P | Panic mode: lock or enable screenshot concealment. |
+| :--- | :--- |
+| `ll` / `LL` / `lL` / `Ll` | Lock Gmail by pressing L twice within 400 ms |
+| `Enter` | Submit the entered PIN to unlock |
+| `Alt + Shift + P` | Activate Panic Mode |
 
-Shortcuts run only when the Gmail page receives the keystroke; Chrome, the OS or Gmail may intercept a combination. The popup buttons are the fallback.
+Double-L requires a configured PIN and the enabled Quick Lock setting. It ignores typing fields and held-down key repeats. Gmail's native L shortcut is reserved while Quick Lock is enabled; disable Quick Lock to restore normal L behavior. Panic Mode locks Gmail when a PIN is configured, or enables Screenshot mode otherwise.
 
-## Development architecture
+## Privacy and security
+
+- Settings and productivity data are stored locally in the Chrome profile.
+- No dedicated backend, database, Gmail API key or OAuth setup is required.
+- The PIN is stored as a salted hash rather than plain text.
+- Gmail access is used to apply visual features to supported page elements.
+
+| Permission | Purpose |
+| :--- | :--- |
+| `storage` | Save local settings, PIN hash and productivity data |
+| `alarms` | Schedule local reminders |
+| `notifications` | Display reminder notifications |
+| `https://mail.google.com/*` | Apply privacy, theme and productivity features to Gmail |
+
+**Important limitations:** Matrix Decode is a visual concealment effect, not cryptographic encryption. The PIN overlay is not Google account authentication and can be bypassed by disabling the extension or using a different browser/profile. Use your operating system lock and Google account security for real access control. Blur and Screenshot mode are not guaranteed redaction. Review [privacy documentation](docs/PRIVACY.md) for more detail.
+
+## Development
+
+### Technology stack
+
+React · TypeScript · Vite · esbuild · Chrome Manifest V3 · Canvas · CSS · Chrome Local Storage · ESLint · Prettier
+
+### Build from source
+
+Install a recent Node.js LTS compatible with the project's dependencies, npm, and desktop Chrome (120 or later according to the manifest). Git and VS Code are recommended for development.
+
+Clone or pull the repository, then open its root directory in your terminal. If `package-lock.json` is present, run:
+
+```powershell
+npm ci
+```
+
+Otherwise use `npm install` to generate the lockfile. Then run:
+
+```powershell
+npm run format
+npm test
+npx tsc -b
+npm run lint
+npm run build
+```
+
+Load the generated `dist` directory through Chrome's **Load unpacked** option. After source changes, rebuild, reload the extension and refresh Gmail.
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Preview the React dashboard only |
+| `npm run format` | Format source files |
+| `npm test` | Run core regression tests |
+| `npx tsc -b` | Validate TypeScript projects |
+| `npm run lint` | Check source quality |
+| `npm run build` | Generate the installable extension in `dist/` |
+| `npm outdated` | Check available dependency updates |
+
+If PowerShell blocks `npm.ps1`, use `npm.cmd` and `npx.cmd` instead. Upgrade dependencies with care: TypeScript and typescript-eslint must have compatible peer versions.
+
+### Project structure
 
 ```text
 bhive-gmail-guard/
-├── public/
-│   ├── icons/                 # Matrix shield/mail icon and PNG sizes
-│   └── manifest.json          # Chrome Manifest V3
-├── scripts/
-│   ├── build-extension.mjs    # Bundle content/background and verify manifest assets
-│   └── test.mjs               # Node-based core regression tests
+├── public/                 # Manifest and extension icons
+├── scripts/                # Build and regression tests
 ├── src/
-│   ├── background/service-worker.ts
-│   ├── components/Toggle.tsx
-│   ├── content/
-│   │   ├── index.ts
-│   │   ├── selectors.ts       # Gmail-specific DOM heuristics
-│   │   ├── privacy.css
-│   │   └── modules/
-│   │       ├── privacy.ts
-│   │       ├── matrixDecode.ts
-│   │       ├── lockRain.ts
-│   │       ├── extras.ts
-│   │       └── templates.ts
-│   ├── popup/                 # React dashboard and tools
-│   ├── shared/                # Product config, local extras, panic helper
-│   ├── storage/settings.ts
-│   ├── types/settings.ts
-│   ├── index.css
-│   └── main.tsx
-├── docs/
+│   ├── background/          # Reminder service worker
+│   ├── components/          # Shared UI components
+│   ├── content/             # Gmail integration and styles
+│   │   ├── modules/         # Privacy, Matrix Decode, lock and templates
+│   │   ├── selectors.ts     # Gmail DOM selectors
+│   │   └── privacy.css      # Gmail visual styling
+│   ├── popup/               # React dashboard and tools
+│   ├── shared/              # Configuration and shared logic
+│   ├── storage/             # Local settings
+│   └── types/               # TypeScript definitions
+├── docs/                   # Privacy and testing documentation
 ├── package.json
-├── tsconfig*.json
-├── vite.config.ts
-├── eslint.config.js
-├── .prettierrc
 └── README.md
 ```
 
-React + TypeScript provide the popup; Vite builds the UI and esbuild bundles the content script and background service worker. Gmail DOM selectors are centralized in `src/content/selectors.ts`. Content-script reconciliation uses a throttled mutation observer and periodic refresh while privacy features are active. Canvas animations use a frame-rate limit and are cleaned up when no longer needed.
+### Package a GitHub pre-release
 
-Product metadata is in `src/shared/config.ts`. Keep version `0.0.1` consistent in that file, `package.json` and `public/manifest.json` until you deliberately release a different extension version.
-
-### Commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm install` | Resolve dependencies and generate the lockfile. |
-| `npm ci` | Restore dependencies from a committed lockfile. |
-| `npm run dev` | Preview the React dashboard. |
-| `npm run format` | Format the source using Prettier. |
-| `npx tsc -b` | TypeScript project checking. |
-| `npm test` | Run six core regression tests. |
-| `npm run lint` | Run ESLint. |
-| `npm run build` | Type-check, compile and prepare `dist`. |
-
-## Share a pre-release on GitHub
-
-After building, load the extension and perform the live-Gmail checks in [docs/TESTING.md](docs/TESTING.md). To make an installable ZIP on Windows:
+After a successful build and live Gmail smoke test, create the distribution ZIP on Windows:
 
 ```powershell
 npm run build
 Compress-Archive -Path .\dist\* -DestinationPath .\bHiVE-Gmail-Guard-v0.0.1.zip -Force
 ```
 
-The ZIP root must contain `manifest.json`, `index.html`, `content.js`, `background.js`, `privacy.css`, `assets/` and `icons/`. Attach this compiled ZIP as a release asset in GitHub, use tag `v0.0.1`, title **bHiVE Gmail Guard v0.0.1 — Matrix Mail**, and mark it as a pre-release. Users must download the compiled asset, not the automatically generated Source code ZIP. A user installs by extracting it and selecting the folder containing `manifest.json` using Chrome's Load unpacked button. Retain the extracted folder.
-
-Once the release asset exists, optionally add this Matrix download badge near the top of the README:
-
-```markdown
-[![Download Matrix Mail](https://img.shields.io/badge/DOWNLOAD-MATRIX_MAIL-39FF78?style=for-the-badge&labelColor=000000)](../../releases/download/v0.0.1/bHiVE-Gmail-Guard-v0.0.1.zip)
-```
-
-## Privacy and permissions
-
-The extension has no custom backend and does not use Gmail OAuth, Gmail API, analytics, or external data collection. Gmail itself continues its normal Google-hosted operation. The extension processes recognized elements locally to apply visual styles. The host permission is restricted to `https://mail.google.com/*`. See [docs/PRIVACY.md](docs/PRIVACY.md) for permission and storage details.
-
-## Testing status and limitations
-
-Source syntax transpilation, six core unit tests, and a Chromium DOM fixture smoke test with mocked extension APIs passed during package preparation. Dependency installation could not complete in the packaging environment because npm registry DNS was unavailable; therefore the complete dependency-resolved TypeScript check, ESLint, Vite production build, installation as an actual extension, and live Gmail tests are **not verified**. Follow the test checklist before sharing publicly. The package is an independent development preview, not a Chrome Web Store release.
-
-Gmail DOM class names and structures can change without notice. Templates, attachment concealment, sender matching, theme coverage and privacy selectors may require changes on your Gmail layout. No email is sent automatically. The extension is not intended for account authentication, cryptographic encryption, screenshot prevention or guaranteed security.
+Verify `manifest.json` is at the ZIP root. Upload the compiled asset to GitHub Releases under tag `v0.0.1`, mark it as a pre-release and publish. Keep product version metadata consistent across `package.json`, `public/manifest.json` and `src/shared/config.ts`.
 
 ## Troubleshooting
 
-| Problem | What to do |
-| --- | --- |
-| `node` not recognized | Install Node.js LTS, restart the terminal and check PATH. |
-| `npm.ps1` blocked | Use `npm.cmd` / `npx.cmd` or follow approved local execution-policy guidance. |
-| Missing dependencies | Run `npm install` first. |
-| Missing `dist/manifest.json` | Run `npm run build` and resolve all build errors. |
-| Settings do not affect Gmail | Reload the extension, refresh Gmail and confirm the host permission. |
-| Some Gmail elements remain visible | Gmail's structure may differ; report the affected view without sharing real private email contents. |
-| Template insertion fails | Focus a Gmail draft body, use the toolbar popup, or copy/paste manually. |
-| Forgot local PIN | The extension is a visual guard; removing/resetting its local extension data can clear the lock and may delete saved settings. Export backups first if possible. |
+| Problem | What to try |
+| :--- | :--- |
+| Chrome cannot load the extension | Extract the compiled ZIP and select the folder containing `manifest.json`. |
+| No privacy effect in Gmail | Enable the master switch and desired controls, reload the extension and refresh Gmail. |
+| Text remains concealed on hover | Enable Reveal on hover; disable Screenshot mode. |
+| PIN does not unlock | Verify the PIN; try the Unlock button if Enter is intercepted. |
+| Double-L does not lock | Set a PIN, enable Quick Lock and press L twice outside editable fields. |
+| Theme makes a dialog unreadable | Switch to Default and report the affected screen. |
+| Template insertion fails | Focus the draft body before opening the toolbar popup, or copy and paste. |
 
-## Roadmap
+## Release status and feedback
 
-After live testing: refine selectors for different Gmail layouts and languages, improve theme coverage and compose compatibility, add broader automated integration tests, optimize animation performance, and prepare a privacy review and Chrome Web Store listing.
+**v0.0.1 — Matrix Mail Edition** is an early development preview. Future work may include more Gmail compatibility improvements, refined animations, accessibility enhancements and performance optimization. See the [testing guide](docs/TESTING.md) for checks before distribution.
+
+Report bugs or suggestions via [GitHub Issues](../../issues). Include your Chrome version, extension version, steps to reproduce and expected behavior. Remove private email contents and account information from screenshots or logs.
+
+## About bHiVE
+
+Part of the bHiVE browser privacy product family, alongside **bHiVE WhatsApp Guard — Matrix Edition**.
+
+This independent project is not affiliated with, endorsed by or sponsored by Google. Gmail and Chrome are trademarks of their respective owners. No software license is asserted here; refer to the repository's license, if provided.
 
 ---
 
-**bHiVE Gmail Guard** · **Matrix Mail** · `v0.0.1`
+<div align="center">
+
+**bHiVE Gmail Guard · MATRIX MAIL**
 
 *Your Inbox. Your Privacy. Your Control.*
 
-`WELCOME TO THE MATRIX`
+`ACCESS GRANTED // WELCOME TO THE MATRIX`
 
-Independent extension. Not affiliated with or endorsed by Google. No software license has been selected for this project; choose an appropriate license before public distribution.
+</div>
