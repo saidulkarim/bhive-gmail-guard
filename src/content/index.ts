@@ -35,6 +35,7 @@ function hasActivePrivacy(): boolean {
       settings.blurContactNames ||
       settings.blurSenderAddresses ||
       settings.blurSubjects ||
+      settings.blurLabels ||
       settings.blurContactPhotos ||
       settings.blurRecentMessages ||
       settings.blurConversationMessages ||

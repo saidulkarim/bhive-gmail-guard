@@ -3,6 +3,7 @@ export interface ExtensionSettings {
   blurContactNames: boolean;
   blurSenderAddresses: boolean;
   blurSubjects: boolean;
+  blurLabels: boolean;
   matrixDecode: boolean;
   screenshotMode: boolean;
   focusMode: boolean;

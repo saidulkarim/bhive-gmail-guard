@@ -255,7 +255,20 @@ export default function Tools({ preview, panel }: { preview: boolean; panel: str
               ))}
             </select>
           </label>
-          <p>Alt + Shift + L · Gmail tab</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={x.doubleL}
+              onChange={(e) => change('doubleL', e.target.checked)}
+            />{' '}
+            {t('Enable Double-L Quick Lock', 'দুইবার L চেপে লক করুন')}
+          </label>
+          <p>
+            {t(
+              'Press L twice within 400 ms outside typing fields. When enabled, Gmail’s L keyboard shortcut is reserved for Quick Lock.',
+              'লেখার ঘরের বাইরে ৪০০ মিলিসেকেন্ডের মধ্যে দুইবার L চাপুন।',
+            )}
+          </p>
         </section>
         <section className="card">
           <h2 className="section-title">{t('Customization', 'কাস্টমাইজেশন')}</h2>

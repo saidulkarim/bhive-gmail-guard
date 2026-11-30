@@ -50,6 +50,7 @@ type PrivacyKey =
   | 'screenshotMode'
   | 'blurSenderAddresses'
   | 'blurSubjects'
+  | 'blurLabels'
   | 'matrixDecode'
   | 'blurContactNames'
   | 'blurContactPhotos'
@@ -79,6 +80,11 @@ const features: { key: PrivacyKey; label: string; description: string }[] = [
     key: 'blurSubjects',
     label: 'Blur email subjects',
     description: 'Conceal inbox and opened email subjects',
+  },
+  {
+    key: 'blurLabels',
+    label: 'Blur Gmail labels',
+    description: 'Conceal custom sidebar label names; Matrix Decode reveals on hover',
   },
   {
     key: 'blurRecentMessages',
@@ -114,7 +120,8 @@ const features: { key: PrivacyKey; label: string; description: string }[] = [
   {
     key: 'matrixDecode',
     label: 'Matrix Decode',
-    description: 'Scramble concealed email text; hover over a row or message to decode',
+    description:
+      'Scramble selected text; hover over a full inbox row, reading pane or custom label to decode',
   },
   {
     key: 'revealOnHover',

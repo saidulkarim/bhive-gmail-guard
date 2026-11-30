@@ -74,6 +74,7 @@ function render() {
   });
   input.setAttribute('aria-label', 'PIN');
   const button = document.createElement('button');
+  button.type = 'submit';
   button.textContent = extras.language === 'bn' ? 'আনলক' : 'Unlock';
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
@@ -81,9 +82,9 @@ function render() {
   shadow.append(style, form);
   document.documentElement.append(overlay);
   stopRain = mountLockRain(shadow, form, extras.codedWords);
-  input.focus();
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (button.disabled) return;
     if (!/^[0-9]{4}$/.test(input.value)) {
       status.textContent = 'Enter exactly 4 digits';
       return;
@@ -110,6 +111,25 @@ function render() {
         button.disabled = false;
       });
   });
+  // Handle Enter before it can bubble to Gmail's keyboard shortcuts.
+  const handleEnter = (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' || e.isComposing || shadow.activeElement !== input) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.repeat || button.disabled) return;
+    if (!/^[0-9]{4}$/.test(input.value)) {
+      status.textContent = 'Enter exactly 4 digits';
+      return;
+    }
+    form.requestSubmit(button);
+  };
+  window.addEventListener('keydown', handleEnter, true);
+  const cleanupRain = stopRain;
+  stopRain = () => {
+    window.removeEventListener('keydown', handleEnter, true);
+    cleanupRain?.();
+  };
+  input.focus();
 }
 async function reload() {
   extras = await getExtras();
@@ -143,12 +163,59 @@ export async function initExtras() {
       },
       { capture: true, passive: true },
     );
-  document.addEventListener(
+  // A second distinct L press within 400ms locks Gmail. Never intercept typing.
+  let firstL: number | null = null;
+  const resetQuickLock = () => {
+    firstL = null;
+  };
+  const editable = (target: EventTarget | null): boolean =>
+    target instanceof Element &&
+    ((target instanceof HTMLElement && target.isContentEditable) ||
+      !!target.closest(
+        'input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"], [contenteditable]:not([contenteditable="false"])',
+      ));
+  window.addEventListener('blur', resetQuickLock);
+  document.addEventListener('visibilitychange', resetQuickLock);
+  document.addEventListener('focusin', resetQuickLock, true);
+  document.addEventListener('pointerdown', resetQuickLock, true);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && (changes[EXTRA_KEY] || changes[LOCK_KEY])) resetQuickLock();
+  });
+  window.addEventListener(
     'keydown',
     (e) => {
-      if (e.altKey && e.shiftKey && e.code === 'KeyL' && lock) {
-        e.preventDefault();
+      if (
+        !extras.doubleL ||
+        !lock ||
+        lock.locked ||
+        refreshing ||
+        document.hidden ||
+        e.isComposing ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        editable(document.activeElement) ||
+        e.composedPath().some(editable) ||
+        document.designMode === 'on'
+      ) {
+        resetQuickLock();
+        return;
+      }
+      if (e.key === 'Shift') return; // Allow mixed-case sequences.
+      if (e.key.toLowerCase() !== 'l') {
+        resetQuickLock();
+        return;
+      }
+      if (e.repeat) return;
+      // Prevent Gmail's own L shortcut (labels) from intercepting the sequence.
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const now = performance.now();
+      if (firstL !== null && now - firstL <= 400) {
+        resetQuickLock();
         void lockNow().catch(console.error);
+      } else {
+        firstL = now;
       }
     },
     true,

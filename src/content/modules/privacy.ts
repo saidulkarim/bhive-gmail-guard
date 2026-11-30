@@ -1,4 +1,9 @@
-import { clearMatrixDecode, syncMatrixDecode } from './matrixDecode';
+import {
+  clearMatrixDecode,
+  syncMatrixDecode,
+  syncHoverRegions,
+  clearHoverRegions,
+} from './matrixDecode';
 import type { ExtensionSettings } from '../../types/settings';
 import { SELECTORS } from '../selectors';
 import { PRIVACY_FIELDS } from '../../storage/settings';
@@ -19,6 +24,7 @@ function collectElements(selectors: string[], elements: Set<Element>): void {
 /** Remove all privacy-related styles. */
 export function clearPrivacy(): void {
   clearMatrixDecode();
+  clearHoverRegions();
   document.querySelectorAll(`.${BLUR_CLASS}`).forEach((element) => {
     element.classList.remove(BLUR_CLASS);
   });
@@ -56,6 +62,7 @@ export function applyPrivacy(settings: ExtensionSettings): void {
   }
   if (settings.blurSenderAddresses) collectElements(SELECTORS.senderAddresses, targetElements);
   if (settings.blurSubjects) collectElements(SELECTORS.subjects, targetElements);
+  if (settings.blurLabels) collectElements(SELECTORS.labels, targetElements);
   if (settings.blurRecentMessages) {
     collectElements(SELECTORS.recentMessages, targetElements);
   }
@@ -90,6 +97,7 @@ export function applyPrivacy(settings: ExtensionSettings): void {
       element.classList.add(BLUR_CLASS);
     }
   });
+  syncHoverRegions(targetElements, settings.revealOnHover);
   syncMatrixDecode(targetElements, settings.matrixDecode, settings.revealOnHover);
 }
 

@@ -45,6 +45,9 @@ test('privacy defaults and invalid settings normalization', () => {
   assert.equal(value.enabled, true);
   assert.equal('unknown' in value, false);
   assert.equal(settings.normalizeSettings({ blurIntensity: -2 }).blurIntensity, 2);
+  assert.equal(settings.normalizeSettings({ blurLabels: true }).blurLabels, true);
+  assert.equal(settings.normalizeSettings({ blurLabels: 'true' }).blurLabels, false);
+  assert.equal(settings.normalizeSettings({}).blurLabels, false);
 });
 
 test('Home, Office, Public privacy profiles', () => {

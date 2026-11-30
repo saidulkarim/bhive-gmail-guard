@@ -17,6 +17,11 @@ export const SELECTORS = {
     '[role="main"] img[data-hovercard-id]',
   ],
   subjects: ['[role="main"] tr.zA .bog', '[role="main"] h2.hP'],
+  labels: [
+    '[role="navigation"] a[href*="#label/"]',
+    '.aim a[href*="#label/"]',
+    '[role="navigation"] a[href*="#label%2F"]',
+  ],
   recentMessages: ['[role="main"] tr.zA .y2'],
   conversationMessages: ['[role="main"] .a3s.aiL', '[role="main"] .a3s'],
   media: [

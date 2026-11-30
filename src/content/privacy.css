@@ -3,10 +3,6 @@
   filter: blur(var(--bhive-gg-blur-intensity, 7px)) !important;
   transition: none !important;
 }
-.bhive-gg-reveal-on-hover .bhive-gg-blur:hover {
-  filter: none !important;
-  transition: filter 320ms ease !important;
-}
 .bhive-gg-matrix-host.bhive-gg-blur {
   filter: none !important;
   position: relative !important;
@@ -142,35 +138,6 @@ html[data-bhive-theme='matrix'] :is(.yW, .bog, .y2, .gD, .go, .hP) {
   }
 }
 
-/* Inbox hover reveals the entire selected email row, not only a tiny text fragment. */
-.bhive-gg-reveal-on-hover tr.zA:hover .bhive-gg-blur:not(.bhive-gg-matrix-host) {
-  filter: none !important;
-  transition: filter 260ms ease !important;
-}
-/* Preserve Gmail's original rendered text after the animation. Wrap truncated inbox text only after decoding. */
-.bhive-gg-reveal-on-hover
-  tr.zA:hover
-  :is(.bog, .y2, .yW [email], .yW .zF, .yW .yP):is(
-    .bhive-gg-matrix-revealed,
-    .bhive-gg-blur:not(.bhive-gg-matrix-host)
-  ) {
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  text-overflow: clip !important;
-  overflow: visible !important;
-  max-height: none !important;
-}
-.bhive-gg-reveal-on-hover
-  tr.zA:hover
-  :is(.y6, .xT, .yW, .a4W):has(
-    .bhive-gg-matrix-revealed,
-    .bhive-gg-blur:not(.bhive-gg-matrix-host)
-  ) {
-  white-space: normal !important;
-  text-overflow: clip !important;
-  overflow: visible !important;
-  max-height: none !important;
-}
 .bhive-gg-matrix-canvas {
   display: block !important;
   contain: strict !important;
@@ -183,10 +150,112 @@ html[data-bhive-theme='matrix'] :is(.yW, .bog, .y2, .gD, .go, .hP) {
 .bhive-gg-matrix-mask *:not(.bhive-gg-matrix-canvas) {
   background-image: none !important;
 }
-.bhive-gg-reveal-on-hover
-  tr.zA:hover
-  :is(td, .xS):has(.bhive-gg-matrix-revealed, .bhive-gg-blur:not(.bhive-gg-matrix-host)) {
+
+/* One shared hover state per inbox row, reading pane or custom label. */
+html.bhive-gg-reveal-on-hover .bhive-gg-blur.bhive-gg-group-revealed {
+  filter: none !important;
+}
+/* Expand all text only when the entire row has completed decoding. */
+html.bhive-gg-reveal-on-hover
+  tr.zA.bhive-gg-group-ready
+  :is(.yW, .yW span, .y6, .bog, .y2, .xT, .a4W, .xS) {
   white-space: normal !important;
   overflow-wrap: anywhere !important;
   text-overflow: clip !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+html.bhive-gg-reveal-on-hover tr.zA.bhive-gg-group-ready :is(.xT, .y6, .a4W, .yW, .xS) {
+  min-width: 0 !important;
+  height: auto !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+html.bhive-gg-reveal-on-hover tr.zA.bhive-gg-group-ready .xT {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+html.bhive-gg-reveal-on-hover tr.zA.bhive-gg-group-ready td {
+  white-space: normal !important;
+}
+html.bhive-gg-reveal-on-hover
+  .bhive-gg-group-revealed:is(a[href*='#label/'], a[href*='#label%2F']) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+/* Focus mode dims navigation, without placing an extra color patch behind text. */
+html.bhive-gg-focus :is([role='navigation'], .brC, .bAw) :is(a, a span, .n0, .nU, .aio, .J-Ke) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-bhive-theme='matrix'].bhive-gg-focus [role='navigation'] a:hover {
+  background-color: transparent !important;
+}
+
+/* Gmail empty-state panels follow the selected theme, not Gmail's default surface.
+   Scope to inbox/label empty notices; do not restyle HTML inside an opened email. */
+html[data-bhive-theme='matrix'] {
+  --bhive-empty-bg: #000;
+  --bhive-empty-text: #39ff78;
+  --bhive-empty-link: #39ff78;
+  --bhive-empty-border: #205e35;
+}
+html[data-bhive-theme='amoled'] {
+  --bhive-empty-bg: #000;
+  --bhive-empty-text: #eee;
+  --bhive-empty-link: #a8c7fa;
+  --bhive-empty-border: #333;
+}
+html[data-bhive-theme='dark'] {
+  --bhive-empty-bg: #17212b;
+  --bhive-empty-text: #f1f5f9;
+  --bhive-empty-link: #a8c7fa;
+  --bhive-empty-border: #374151;
+}
+html[data-bhive-theme='light'] {
+  --bhive-empty-bg: #f0f5f2;
+  --bhive-empty-text: #17212b;
+  --bhive-empty-link: #1558a6;
+  --bhive-empty-border: #d1ded6;
+}
+html:is(
+    [data-bhive-theme='matrix'],
+    [data-bhive-theme='amoled'],
+    [data-bhive-theme='dark'],
+    [data-bhive-theme='light']
+  )
+  [role='main']
+  :is(.aRs, .TD):not(.a3s *):not(.a3s) {
+  background-color: var(--bhive-empty-bg) !important;
+  background-image: none !important;
+  color: var(--bhive-empty-text) !important;
+  border-color: var(--bhive-empty-border) !important;
+}
+html:is(
+    [data-bhive-theme='matrix'],
+    [data-bhive-theme='amoled'],
+    [data-bhive-theme='dark'],
+    [data-bhive-theme='light']
+  )
+  [role='main']
+  :is(.aRs, .TD):not(.a3s *):not(.a3s)
+  :is(div, p, span, h1, h2, h3, h4, strong, em, .aRv, .aRu) {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--bhive-empty-text) !important;
+}
+html:is(
+    [data-bhive-theme='matrix'],
+    [data-bhive-theme='amoled'],
+    [data-bhive-theme='dark'],
+    [data-bhive-theme='light']
+  )
+  [role='main']
+  :is(.aRs, .TD):not(.a3s *):not(.a3s)
+  :is(a, .aRq, [role='link'], a span) {
+  background-color: transparent !important;
+  color: var(--bhive-empty-link) !important;
+  text-decoration: underline;
 }

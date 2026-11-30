@@ -6,6 +6,7 @@ export type Extras = {
   wallpaper: string;
   fontSize: number;
   idle: number;
+  doubleL: boolean;
   codedWords: string[];
   highlightSenders: string[];
   replies: string[];
@@ -18,6 +19,7 @@ export const defaults: Extras = {
   wallpaper: '',
   fontSize: 14,
   idle: 0,
+  doubleL: true,
   codedWords: [],
   highlightSenders: [],
   replies: [],
@@ -52,6 +54,7 @@ export function normalizeExtras(v: unknown): Extras {
         ? Math.max(12, Math.min(22, x.fontSize))
         : 14,
     idle: typeof x.idle === 'number' && [0, 1, 5, 10, 15, 30].includes(x.idle) ? x.idle : 0,
+    doubleL: x.doubleL !== false,
     codedWords: [
       ...new Set(
         arr(x.codedWords)
